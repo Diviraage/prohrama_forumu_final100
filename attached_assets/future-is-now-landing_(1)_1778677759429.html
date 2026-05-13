@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUTURE is NOW — Форум старшокласників</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #6B21E8;
+    --purple-dark: #4A0FA3;
+    --purple-mid: #8B3FFF;
+    --yellow: #F5E12B;
+    --yellow-hover: #FFD700;
+    --teal: #4DD9AC;
+    --white: #ffffff;
+    --glass: rgba(255,255,255,0.08);
+    --glass-border: rgba(255,255,255,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #5B17D0;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ——— NOISE TEXTURE ——— */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ——— NAV ——— */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(91,23,208,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .nav-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--teal); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+
+  .nav-cta {
+    background: var(--yellow);
+    color: #2D0A8C;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .nav-cta:hover { background: var(--yellow-hover); transform: scale(1.04); }
+
+  /* ——— HERO ——— */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 2.5rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(6rem, 14vw, 14rem);
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: -0.04em;
+    line-height: 0.85;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-bubble {
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(260px, 38vw, 500px);
+    height: clamp(260px, 38vw, 500px);
+    pointer-events: none;
+  }
+
+  .hero-bubble svg { width: 100%; height: 100%; }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: block;
+  }
+
+  .hero-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+  .hero-title .accent { color: var(--teal); }
+  .hero-title .yellow { color: var(--yellow); }
+
+  .hero-subtitle {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .hero-meta-item .icon {
+    width: 36px; height: 36px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--yellow);
+    color: #2D0A8C;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 1rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(245,225,43,0.35); }
+
+  .btn-secondary {
+    background: var(--glass);
+    color: var(--white);
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 1rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    border: 1px solid var(--glass-border);
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+
+  /* ——— SECTION COMMON ——— */
+  section { position: relative; z-index: 1; padding: 6rem 2.5rem; }
+  .section-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .section-title .yellow { color: var(--yellow); }
+  .max-w { max-width: 1100px; margin: 0 auto; }
+
+  /* ——— PROBLEM ——— */
+  .problem { background: rgba(0,0,0,0.15); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .problem-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .problem-card:hover { transform: translateY(-4px); }
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--purple-mid));
+    border-radius: 3px 3px 0 0;
+  }
+  .problem-card .num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.07);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .problem-card p { font-size: 1rem; font-weight: 600; line-height: 1.5; color: rgba(255,255,255,0.9); }
+
+  .problem-bottom {
+    margin-top: 2.5rem;
+    text-align: center;
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    font-weight: 700;
+    color: var(--yellow);
+  }
+
+  /* ——— APPROACH ——— */
+  .approach-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  @media (max-width: 700px) { .approach-grid { grid-template-columns: 1fr; } }
+
+  .approach-card {
+    border-radius: 24px;
+    padding: 2.5rem;
+  }
+  .approach-card.old {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .approach-card.new {
+    background: linear-gradient(135deg, rgba(107,33,232,0.6), rgba(77,217,172,0.15));
+    border: 1px solid rgba(77,217,172,0.3);
+  }
+
+  .approach-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0.6;
+  }
+  .approach-label.new { color: var(--teal); opacity: 1; }
+
+  .approach-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .approach-item .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .approach-card.new .dot { background: var(--teal); }
+
+  /* ——— AUDIENCE ——— */
+  .audience { background: rgba(0,0,0,0.15); }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .audience-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .audience-card:hover { transform: translateY(-4px); border-color: rgba(77,217,172,0.4); }
+
+  .audience-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, rgba(107,33,232,0.5), rgba(77,217,172,0.3));
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 1rem;
+  }
+
+  .audience-card h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .audience-card p { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+  /* ——— FORMATS ——— */
+  .formats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .format-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: transform 0.3s;
+  }
+  .format-card:hover { transform: translateY(-4px); }
+
+  .format-card h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--yellow);
+    margin-bottom: 1rem;
+  }
+  .format-card ul { list-style: none; }
+  .format-card li {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.8);
+    padding: 0.4rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.45;
+  }
+  .format-card li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-size: 0.8rem;
+  }
+
+  /* ——— SCHEDULE ——— */
+  .schedule { background: rgba(0,0,0,0.15); }
+
+  .timeline {
+    position: relative;
+    margin-top: 3rem;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.45rem;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--teal), var(--purple-mid), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.55rem;
+    top: 0.4rem;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 3px solid #5B17D0;
+    box-shadow: 0 0 0 2px var(--teal);
+  }
+
+  .timeline-time {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--yellow);
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ——— VALUE ——— */
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .value-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  .value-card:hover { transform: scale(1.03); }
+
+  .value-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .value-card h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--yellow);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .value-card p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.55;
+  }
+
+  /* ——— REGISTRATION ——— */
+  .registration {
+    background: linear-gradient(135deg, rgba(77,217,172,0.12), rgba(107,33,232,0.3));
+    border-top: 1px solid rgba(77,217,172,0.2);
+    border-bottom: 1px solid rgba(77,217,172,0.2);
+    text-align: center;
+    padding: 6rem 2.5rem;
+  }
+
+  .registration .section-title { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1.5rem; }
+  .registration p { font-size: 1.05rem; color: rgba(255,255,255,0.7); margin-bottom: 2.5rem; }
+
+  .reg-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .role-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .role-option {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .role-option:hover, .role-option.active {
+    border-color: var(--teal);
+    background: rgba(77,217,172,0.1);
+  }
+  .role-option .emoji { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
+  .role-option span { font-family: 'Unbounded', sans-serif; font-size: 0.75rem; font-weight: 700; }
+
+  /* ——— FOOTER ——— */
+  footer {
+    background: rgba(0,0,0,0.3);
+    padding: 3rem 2.5rem;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 600px) { .footer-inner { grid-template-columns: 1fr; } }
+
+  .footer-brand .logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin-bottom: 0.75rem;
+  }
+  .footer-brand .logo span { color: var(--teal); }
+  .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  .footer-contacts h4 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+  .footer-contacts p { font-size: 0.88rem; color: rgba(255,255,255,0.75); margin-bottom: 0.4rem; }
+  .footer-contacts a { color: var(--yellow); text-decoration: none; }
+  .footer-contacts a:hover { text-decoration: underline; }
+
+  .footer-partners {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .footer-partners span {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .partner-pill {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ——— ANIMATIONS ——— */
+  @keyframes float {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50% { transform: translateY(calc(-50% - 14px)) translateX(6px); }
+  }
+  .hero-bubble { animation: float 6s ease-in-out infinite; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.25s; }
+  .fade-up:nth-child(3) { animation-delay: 0.4s; }
+  .fade-up:nth-child(4) { animation-delay: 0.55s; }
+  .fade-up:nth-child(5) { animation-delay: 0.7s; }
+
+  /* ——— RESPONSIVE ——— */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .hero-bubble { display: none; }
+    section { padding: 4rem 1.5rem; }
+  }
+
+  /* ——— SCROLL INDICATOR ——— */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--yellow));
+    z-index: 999;
+    transition: width 0.1s;
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">FUTURE is <span>NOW</span></div>
+  <ul class="nav-links">
+    <li><a href="#problem">Проблема</a></li>
+    <li><a href="#audience">Для кого</a></li>
+    <li><a href="#formats">Формати</a></li>
+    <li><a href="#schedule">Програма</a></li>
+  </ul>
+  <a href="#registration" class="nav-cta">Зареєструватись</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-text">ФОРУМ<br>ФОРУМ<br>ФОРУМ</div>
+
+  <div class="hero-bubble">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="bubble1" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#B89FFF" stop-opacity="0.9"/>
+          <stop offset="50%" stop-color="#7B5CE5" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#4A2CB3" stop-opacity="0.3"/>
+        </radialGradient>
+        <radialGradient id="bubble2" cx="65%" cy="70%" r="55%">
+          <stop offset="0%" stop-color="#A8EDD8" stop-opacity="0.8"/>
+          <stop offset="60%" stop-color="#4DD9AC" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#1FA882" stop-opacity="0.1"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <ellipse cx="180" cy="175" rx="155" ry="148" fill="url(#bubble1)" filter="url(#glow)"/>
+      <ellipse cx="240" cy="250" rx="120" ry="115" fill="url(#bubble2)" filter="url(#glow)"/>
+      <ellipse cx="160" cy="155" rx="70" ry="65" fill="white" fill-opacity="0.08"/>
+      <ellipse cx="230" cy="230" rx="55" ry="50" fill="white" fill-opacity="0.06"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag fade-up">Форум старшокласників · 2025</div>
+
+    <h1 class="hero-title fade-up">
+      FUTURE<br>is <span class="accent">NOW</span>
+    </h1>
+
+    <div class="hero-subtitle fade-up">Форум старшокласників</div>
+
+    <p class="hero-tagline fade-up">усвідомлюємо · проєктуємо · діємо</p>
+
+    <div class="hero-meta fade-up">
+      <div class="hero-meta-item">
+        <div class="icon">📅</div>
+        <div><strong>16 травня</strong><br><small style="color:rgba(255,255,255,0.55)">дата події</small></div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="icon">📍</div>
+        <div><strong>ЛІКО-школа</strong><br><small style="color:rgba(255,255,255,0.55)">вул. Мейтуса, 5А</small></div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="icon">🕙</div>
+        <div><strong>10:00</strong><br><small style="color:rgba(255,255,255,0.55)">початок</small></div>
+      </div>
+    </div>
+
+    <div class="hero-buttons fade-up">
+      <a href="#registration" class="btn-primary">Зареєструватись →</a>
+      <a href="#formats" class="btn-secondary">Стати партнером</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="max-w">
+    <div class="section-label">Чому це важливо</div>
+    <h2 class="section-title">Проблема між освітою<br>і реальним життям — <span class="yellow">розрив</span></h2>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="num">01</div>
+        <p>Учні не розуміють, як працює світ професій</p>
+      </div>
+      <div class="problem-card">
+        <div class="num">02</div>
+        <p>Обирають майбутнє навмання або під тиском</p>
+      </div>
+      <div class="problem-card">
+        <div class="num">03</div>
+        <p>Не мають досвіду реальних рішень</p>
+      </div>
+    </div>
+
+    <p class="problem-bottom">Світ змінюється швидше, ніж система встигає пояснити</p>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="max-w">
+    <div class="section-label">Наша концепція</div>
+    <h2 class="section-title">FUTURE is NOW —<br>це <span class="yellow">середовище рішень</span></h2>
+
+    <div class="approach-grid">
+      <div class="approach-card old">
+        <div class="approach-label">Традиційний підхід</div>
+        <div class="approach-item"><div class="dot"></div><span>Лекція та теорія</span></div>
+        <div class="approach-item"><div class="dot"></div><span>Пасивне слухання</span></div>
+        <div class="approach-item"><div class="dot"></div><span>Підготовка до «життя потім»</span></div>
+      </div>
+      <div class="approach-card new">
+        <div class="approach-label new">Наш підхід — живий досвід</div>
+        <div class="approach-item"><div class="dot"></div><span>Дія та взаємодія з реальним бізнесом</span></div>
+        <div class="approach-item"><div class="dot"></div><span>Рішення народжуються зараз</span></div>
+        <div class="approach-item"><div class="dot"></div><span>Інтерактивні формати самовизначення</span></div>
+        <div class="approach-item"><div class="dot"></div><span>Живі історії вибору і професійних шляхів</span></div>
+        <div class="approach-item"><div class="dot"></div><span>Практичні сесії з коучами та психологами</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="audience" id="audience">
+  <div class="max-w">
+    <div class="section-label">Цільова аудиторія</div>
+    <h2 class="section-title">Ми працюємо не з подією —<br><span class="yellow">ми працюємо з поколінням</span></h2>
+
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-icon">🎓</div>
+        <h3>Старшокласники</h3>
+        <p>Можливість поставити дорослим питання «А що далі?» та отримати реальні відповіді</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">👨‍👩‍👧</div>
+        <h3>Батьки</h3>
+        <p>Партнери у виборі дитини. Окремий «Батьківський клуб» для підтримки та діалогу</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🏢</div>
+        <h3>Бізнеси та HR</h3>
+        <p>Пряме формування мислення майбутніх кандидатів. Employer branding серед молоді</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🎓</div>
+        <h3>Університети та ЗВО</h3>
+        <p>Знайомство з мотивованими абітурієнтами. Проєктування освітніх траєкторій</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🤝</div>
+        <h3>ГО та молодіжні організації</h3>
+        <p>Майстер-класи, командні ігри, формування ціннісного простору для молоді</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATS -->
+<section id="formats">
+  <div class="max-w">
+    <div class="section-label">Формати участі</div>
+    <h2 class="section-title">Ми не шукаємо спонсорів —<br>ми потребуємо <span class="yellow">Творців Реальності</span></h2>
+    <p style="color:rgba(255,255,255,0.6); margin-top:1rem; max-width:600px;">Забронюйте свою роль в архітектурі форуму. Можна обрати кілька форматів.</p>
+
+    <div class="formats-grid">
+      <div class="format-card">
+        <h3>Для бізнесів</h3>
+        <ul>
+          <li>Роль менторів «Day in the life» для передачі досвіду</li>
+          <li>Прямі діалоги про сучасний ринок праці</li>
+          <li>Стажування / формування перших оферів</li>
+        </ul>
+      </div>
+      <div class="format-card">
+        <h3>Для HR та рекрутерів</h3>
+        <ul>
+          <li>Аналіз портфоліо підлітків</li>
+          <li>Симуляція співбесіди</li>
+          <li>Рекомендації для самопрезентації</li>
+        </ul>
+      </div>
+      <div class="format-card">
+        <h3>Для ЗВО, ГО, БФ</h3>
+        <ul>
+          <li>Проєктування освітніх траєкторій</li>
+          <li>Проведення майстер-класів</li>
+          <li>Проведення командних ігор</li>
+        </ul>
+      </div>
+      <div class="format-card">
+        <h3>Спільне для всіх</h3>
+        <ul>
+          <li>Участь у панельній дискусії</li>
+          <li>Діяльність власного хабу зі своєю програмою протягом дня</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="schedule" id="schedule">
+  <div class="max-w">
+    <div class="section-label">Розклад</div>
+    <h2 class="section-title">Програма <span class="yellow">форуму</span></h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">10:00</div>
+        <div class="timeline-title">Відкриття. Панельна дискусія</div>
+        <div class="timeline-desc">«Навігація в невизначеності» — живий діалог з представниками бізнесу та освіти</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">11:00</div>
+        <div class="timeline-title">Мережа можливостей</div>
+        <div class="timeline-desc">Знайомство та налагодження зв'язків між учасниками, бізнесами та університетами</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">12:00</div>
+        <div class="timeline-title">Лабораторії досвіду</div>
+        <div class="timeline-desc">Тестування, майстер-класи, симуляції — живий досвід у форматі hands-on</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">13:00</div>
+        <div class="timeline-title">Обідня перерва</div>
+        <div class="timeline-desc">Час для неформального спілкування та нетворкінгу</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">14:00</div>
+        <div class="timeline-title">Командні ігри, хакатон, Батьківський клуб</div>
+        <div class="timeline-desc">Паралельні трека: хакатон для учнів та окремий формат для батьків</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">15:30</div>
+        <div class="timeline-title">Заключна рефлексія</div>
+        <div class="timeline-desc">Підведення підсумків, обмін враженнями та наступні кроки</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section id="value">
+  <div class="max-w">
+    <div class="section-label">Що ви отримуєте</div>
+    <h2 class="section-title">Це інвестиція не в івент —<br><span class="yellow">це інвестиція в майбутнє</span></h2>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="value-icon">⭐</span>
+        <h3>50+ мотивованих учнів</h3>
+        <p>Пройдуть через ваш формат взаємодії та отримають прямий контакт з вашим брендом</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">💜</span>
+        <h3>Формування довіри до бренду</h3>
+        <p>Молодь запам'ятовує тих, хто давав їм реальні знання, а не рекламні брошури</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">☁️</span>
+        <h3>Участь у формуванні покоління</h3>
+        <p>Ваш досвід стає частиною траєкторії десятків майбутніх фахівців</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">📈</span>
+        <h3>Репутаційний капітал</h3>
+        <p>Видимість серед сімей з високою освітньою культурою та активною позицією</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section class="registration" id="registration">
+  <div class="max-w">
+    <div class="section-label" style="text-align:center">Реєстрація</div>
+    <h2 class="section-title">Майбутнє починається <span class="yellow">зараз</span></h2>
+    <p>Оберіть свою роль в архітектурі форуму</p>
+
+    <div class="role-selector">
+      <div class="role-option active" onclick="selectRole(this, 'student')">
+        <span class="emoji">🎓</span>
+        <span>Учасник / Учень</span>
+      </div>
+      <div class="role-option" onclick="selectRole(this, 'parent')">
+        <span class="emoji">👨‍👩‍👧</span>
+        <span>Батьки</span>
+      </div>
+      <div class="role-option" onclick="selectRole(this, 'business')">
+        <span class="emoji">🏢</span>
+        <span>Бізнес / HR</span>
+      </div>
+      <div class="role-option" onclick="selectRole(this, 'university')">
+        <span class="emoji">🎓</span>
+        <span>ЗВО / ГО</span>
+      </div>
+    </div>
+
+    <div class="reg-buttons">
+      <a href="mailto:futureisnow@liko-school.kyiv.ua?subject=Реєстрація на форум Future is NOW" class="btn-primary">Зареєструватись →</a>
+      <a href="mailto:futureisnow@liko-school.kyiv.ua?subject=Партнерство — Future is NOW" class="btn-secondary">Стати партнером</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">FUTURE is <span>NOW</span></div>
+      <p>Форум старшокласників.<br>Усвідомлюємо. Проєктуємо. Діємо.<br>16 травня · ЛІКО-школа, Київ</p>
+    </div>
+    <div class="footer-contacts">
+      <h4>Контакти</h4>
+      <p><strong>Владислав Лопуга</strong><br>Програмний координатор</p>
+      <p>📞 <a href="tel:+380932641050">+38 093 264 10 50</a></p>
+      <p>✉️ <a href="mailto:futureisnow@liko-school.kyiv.ua">futureisnow@liko-school.kyiv.ua</a></p>
+    </div>
+  </div>
+
+  <div class="footer-partners max-w" style="margin-top:2rem; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; gap:1rem; flex-wrap:wrap; justify-content:center;">
+    <span>Партнери:</span>
+    <div class="partner-pill">J'erelia [Джерелія]</div>
+    <div class="partner-pill">LIKO-Holding</div>
+    <div class="partner-pill">Elita-Tour</div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Future is NOW · ЛІКО-школа, Київ · Майбутнє починається зараз
+  </div>
+</footer>
+
+<script>
+  const progress = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (scrolled / total * 100) + '%';
+  });
+
+  function selectRole(el, role) {
+    document.querySelectorAll('.role-option').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
